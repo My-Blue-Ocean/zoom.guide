@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom: Zero to Hero | Host and Join a Zoom Meeting</title>
+<meta name="description" content="A friendly, step-by-step guide for complete beginners: how to host a Zoom meeting, then how to join one from a computer, a phone or a phone call.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zoom: Zero to Hero">
+<meta property="og:description" content="Host and join a Zoom meeting with confidence, one simple level at a time.">
+<meta name="theme-color" content="#2f6f6a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f6a'/%3E%3Cpath d='M18 40l10-18 8 12 5-7 7 13z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee8; --text:#1f2328; --muted:#5a6270;
+  --border:#e2dfd6; --brand:#2f6f6a; --brand-2:#c9792b; --brand-soft:#e3f0ee;
+  --tip:#2f6f6a; --tip-bg:#e6f2f0; --warn:#9a4d0b; --warn-bg:#fbefe1; --check:#3d5a99; --check-bg:#e9eef9;
+  --code-bg:#1e2430; --code-text:#e6e9ef; --c-tag:#7fc8f8; --c-attr:#f5c26b; --c-str:#a8e0a0; --c-com:#8a94a6; --c-cmd:#f39ab8;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.06);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --header-h:64px;
+}
+[data-theme="dark"]{
+  --bg:#14171c; --surface:#1b1f26; --surface-2:#232832; --text:#e7e9ee; --muted:#a3abb8;
+  --border:#2e3440; --brand:#6cc3b9; --brand-2:#f0a95c; --brand-soft:#1f3532;
+  --tip:#7fd3c8; --tip-bg:#1b2f2d; --warn:#f3b36f; --warn-bg:#352718; --check:#9db7f5; --check-bg:#1e2740;
+  --code-bg:#0f1218; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-underline-offset:3px}
+a:hover{color:var(--brand-2)}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;height:var(--header-h);display:flex;align-items:center;gap:12px;padding:0 20px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none;font-size:1.05rem}
+.brand svg{flex:none}
+.top .spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem;cursor:pointer}
+.icon-btn:hover{border-color:var(--brand)}
+#menuBtn{display:none}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 20px}
+nav.toc{position:sticky;top:calc(var(--header-h) + 20px);align-self:start;max-height:calc(100vh - var(--header-h) - 40px);overflow:auto;padding:8px 4px 24px 0}
+.toc h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 12px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.95rem;line-height:1.35}
+.toc a:hover{background:var(--surface-2);color:var(--text)}
+.toc a.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.toc .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.toc a.done .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+.toc .overall{margin:16px 12px 0;font-size:.85rem;color:var(--muted)}
+.meter{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+.meter span{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+
+main{min-width:0;padding-bottom:80px}
+
+/* Hero */
+.hero{margin:32px 0 8px;padding:48px 40px;border-radius:24px;background:
+  radial-gradient(1200px 300px at 100% 0,color-mix(in srgb,var(--brand-2) 22%,transparent),transparent 60%),
+  linear-gradient(135deg,var(--brand-soft),var(--surface));border:1px solid var(--border);box-shadow:var(--shadow);display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.hero .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.hero h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.1;margin:.3em 0 .4em;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 1.2em;max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{color:#fff;filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand);margin-left:8px}
+.hero > svg{width:100%;height:auto}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.path li{font-size:.8rem;padding:4px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+
+/* Sections */
+section.level{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:36px 40px;margin:28px 0;box-shadow:var(--shadow)}
+.level-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.badge{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;padding:0 10px;border-radius:16px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:1.15rem}
+.level-head h2{margin:0;font-size:1.65rem;line-height:1.25;letter-spacing:-.01em}
+.level-head .sub{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.level-head > div{flex:1;min-width:220px}
+.goal{margin:20px 0;padding:14px 18px;border-radius:12px;background:var(--surface-2);font-size:.98rem}
+.goal strong{color:var(--brand)}
+h3{font-size:1.2rem;margin:1.6em 0 .4em}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps > li{counter-increment:s;position:relative;padding:0 0 14px 46px}
+ol.steps > li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+ol.steps > li::after{content:"";position:absolute;left:14px;top:36px;bottom:4px;width:2px;background:var(--border)}
+ol.steps > li:last-child::after{display:none}
+kbd,.ui{font-family:var(--font);font-size:.85em;padding:1px 7px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);white-space:nowrap}
+.ui{font-weight:600}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:2px 6px;border-radius:6px}
+dfn{font-style:normal;font-weight:600;border-bottom:2px dotted var(--brand-2)}
+
+/* Callouts */
+.callout{display:flex;gap:14px;margin:18px 0;padding:14px 18px;border-radius:12px;border-left:4px solid;font-size:.97rem}
+.callout svg{flex:none;margin-top:4px}
+.callout p{margin:0}
+.callout .t{font-weight:700;display:block}
+.tip{background:var(--tip-bg);border-color:var(--tip)} .tip .t,.tip svg{color:var(--tip)}
+.warn{background:var(--warn-bg);border-color:var(--warn)} .warn .t,.warn svg{color:var(--warn)}
+.check{background:var(--check-bg);border-color:var(--check)} .check .t,.check svg{color:var(--check)}
+
+/* Code */
+.code{position:relative;margin:16px 0;border-radius:12px;background:var(--code-bg);overflow:hidden}
+.code .bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;font:600 .75rem var(--font);letter-spacing:.06em;text-transform:uppercase;color:#9aa4b5;border-bottom:1px solid rgba(255,255,255,.07)}
+.copy{border:1px solid rgba(255,255,255,.15);background:transparent;color:#d5dbe5;border-radius:8px;padding:4px 10px;font:600 .78rem var(--font);cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.08)}
+.code pre{margin:0;padding:16px;overflow:auto}
+.code code{background:none;padding:0;color:var(--code-text);font-size:.85rem;line-height:1.65}
+.tok-tag{color:var(--c-tag)} .tok-attr{color:var(--c-attr)} .tok-str{color:var(--c-str)} .tok-com{color:var(--c-com);font-style:italic} .tok-cmd{color:var(--c-cmd);font-weight:600}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-weight:700}
+
+/* Quiz + complete */
+.quiz{margin-top:28px;padding:20px 22px;border-radius:12px;border:1px dashed var(--border)}
+.quiz h3{margin-top:0}
+.quiz details{margin:10px 0;padding:10px 14px;border-radius:10px;background:var(--surface-2)}
+.quiz summary{cursor:pointer;font-weight:600}
+.quiz details p{margin:8px 0 0;color:var(--muted)}
+.mistake{margin-top:20px}
+.complete{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.complete input{width:22px;height:22px;accent-color:var(--brand);cursor:pointer}
+.complete label{font-weight:600;cursor:pointer}
+.complete .done-msg{color:var(--brand);font-size:.9rem;display:none}
+.complete input:checked ~ .done-msg{display:inline}
+
+/* Glossary + cheat */
+dl.gloss{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:0;margin:0}
+dl.gloss dt{font-weight:700;padding:10px 12px 10px 0;border-bottom:1px solid var(--border)}
+dl.gloss dd{margin:0;padding:10px 0;border-bottom:1px solid var(--border);color:var(--muted)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.cheat div{padding:16px;border-radius:12px;background:var(--surface-2)}
+.cheat h4{margin:0 0 6px;font-size:1rem;color:var(--brand)}
+.cheat ul{margin:0;padding-left:18px;font-size:.93rem}
+footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* Responsive */
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:0}
+  #menuBtn{display:inline-flex}
+  nav.toc{position:fixed;top:var(--header-h);left:0;bottom:0;width:min(320px,85vw);max-height:none;background:var(--surface);border-right:1px solid var(--border);
+    padding:16px 10px 40px;transform:translateX(-105%);transition:transform .25s;z-index:45;box-shadow:var(--shadow)}
+  nav.toc.open{transform:none}
+  .scrim{position:fixed;inset:var(--header-h) 0 0 0;background:rgba(0,0,0,.35);z-index:44;display:none}
+  .scrim.show{display:block}
+  .hero{grid-template-columns:1fr;padding:32px 24px}
+  .hero > svg{max-width:340px;margin:0 auto}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  section.level{padding:24px 18px}
+  .brand .long{display:none}
+  .btn.ghost{margin:10px 0 0}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dt{border-bottom:none;padding-bottom:0}
+  ol.steps > li{padding-left:40px}
+}
+@media print{
+  header.top,nav.toc,.copy,.to-top,.complete,.scrim,.btn{display:none!important}
+  .layout{display:block;padding:0}
+  body{background:#fff;color:#000;font-size:12pt}
+  section.level,.hero{box-shadow:none;border:1px solid #ccc;break-inside:avoid-page;background:#fff}
+  .quiz details{display:block} .quiz details > *{display:block}
+  .code{background:#f4f4f4} .code code{color:#000} .code .bar{color:#333}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+
+<header class="top">
+  <button class="icon-btn" id="menuBtn" aria-label="Open table of contents" aria-expanded="false" aria-controls="toc">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="#top">
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--brand)"/><path d="M18 40l10-18 8 12 5-7 7 13z" fill="#fff"/></svg>
+    <span>Zoom <span class="long">· Zero to Hero</span></span>
+  </a>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="themeBtn" aria-label="Switch to dark mode">
+    <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <span id="themeLabel">Dark</span>
+  </button>
+  <div class="progress" id="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<div class="layout" id="top">
+  <nav class="toc" id="toc" aria-label="Table of contents">
+    <h2>Your path</h2>
+    <ol id="tocList">
+      <li><a href="#level-0"><span class="dot">0</span>What is Zoom?</a></li>
+      <li><a href="#level-1"><span class="dot">1</span>Host: get set up</a></li>
+      <li><a href="#level-2"><span class="dot">2</span>Host: schedule and invite</a></li>
+      <li><a href="#level-3"><span class="dot">3</span>Host: run the meeting</a></li>
+      <li><a href="#level-4"><span class="dot">4</span>Host like a pro</a></li>
+      <li><a href="#level-5"><span class="dot">5</span>Join from a computer</a></li>
+      <li><a href="#level-6"><span class="dot">6</span>Join from a phone</a></li>
+      <li><a href="#level-7"><span class="dot">7</span>Hero level</a></li>
+      <li><a href="#troubleshooting"><span class="dot">?</span>Troubleshooting</a></li>
+      <li><a href="#cheat-sheet"><span class="dot">★</span>Cheat sheet</a></li>
+      <li><a href="#glossary"><span class="dot">A</span>Glossary</a></li>
+    </ol>
+    <div class="overall">
+      <span id="overallText">0 of 8 levels complete</span>
+      <div class="meter"><span id="overallMeter"></span></div>
+    </div>
+  </nav>
+
+  <main id="content">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">A beginner's guide · No experience needed</div>
+        <h1>Host and join a Zoom meeting with confidence</h1>
+        <p>Part 1 teaches you how to <strong>host</strong> a Zoom meeting: set it up, invite people and run it. Part 2 teaches you how to <strong>join</strong> one from a computer, a phone or a regular phone call. Each level has a clear goal, simple steps, a checkpoint and a quick quiz.</p>
+        <a class="btn" href="#level-0">Start at Level 0
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a class="btn ghost" href="#cheat-sheet">Jump to cheat sheet</a>
+        <ul class="path" aria-label="Levels in this guide">
+          <li>Basics</li><li>Account</li><li>Schedule</li><li>Run it</li><li>Host pro</li><li>Join: computer</li><li>Join: phone</li><li>Hero</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 320 240" role="img" aria-label="Illustration of a video meeting with four people">
+        <rect x="10" y="20" width="300" height="200" rx="16" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+        <rect x="26" y="36" width="130" height="74" rx="10" fill="var(--brand-soft)"/>
+        <rect x="164" y="36" width="130" height="74" rx="10" fill="var(--brand-soft)"/>
+        <rect x="26" y="118" width="130" height="74" rx="10" fill="var(--brand-soft)"/>
+        <rect x="164" y="118" width="130" height="74" rx="10" fill="color-mix(in srgb,var(--brand-2) 30%,transparent)"/>
+        <circle cx="91" cy="66" r="12" fill="var(--brand)"/><rect x="73" y="82" width="36" height="18" rx="9" fill="var(--brand)"/>
+        <circle cx="229" cy="66" r="12" fill="var(--brand)"/><rect x="211" y="82" width="36" height="18" rx="9" fill="var(--brand)"/>
+        <circle cx="91" cy="148" r="12" fill="var(--brand)"/><rect x="73" y="164" width="36" height="18" rx="9" fill="var(--brand)"/>
+        <circle cx="229" cy="148" r="12" fill="var(--brand-2)"/><rect x="211" y="164" width="36" height="18" rx="9" fill="var(--brand-2)"/>
+        <rect x="120" y="200" width="80" height="12" rx="6" fill="#e06c5b"/>
+      </svg>
+    </div>
+
+    <!-- LEVEL 0 -->
+    <section class="level" id="level-0" aria-labelledby="h-l0">
+      <div class="level-head"><span class="badge">L0</span><div><h2 id="h-l0">What is Zoom?</h2><p class="sub">The big picture, in plain English. About 5 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Understand what Zoom is, the difference between a host and a participant, and what the free plan gives you.</p>
+
+      <h3>Words you need first</h3>
+      <ul>
+        <li><dfn>Zoom</dfn> is a program for video meetings. People see and hear each other on a computer, tablet or phone.</li>
+        <li>The <dfn>host</dfn> is the person who creates the meeting and controls it. In Part 1, that is you.</li>
+        <li>A <dfn>participant</dfn> is anyone who joins the meeting. In Part 2, you practice being one.</li>
+        <li>Every meeting has a <dfn>meeting link</dfn>, a <dfn>meeting ID</dfn> (a long number) and usually a <dfn>passcode</dfn>. Any one of these ways gets people in.</li>
+      </ul>
+
+      <h3>What it costs</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Free (Basic) plan</th><th>Paid plan</th></tr></thead>
+        <tbody>
+          <tr><td>Meetings up to <strong>40 minutes</strong></td><td>Meetings up to 30 hours</td></tr>
+          <tr><td>Up to 100 people</td><td>100 or more people, depending on plan</td></tr>
+          <tr><td>Record to your own computer</td><td>Also record to the cloud</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Joining</strong> a meeting is always free. Only the <strong>host</strong> needs a paid plan for meetings longer than 40 minutes.</p>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>Plans and limits change from time to time. Check the current numbers on <a href="https://zoom.us/pricing" target="_blank" rel="noopener">Zoom's pricing page</a>.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>You can explain in one sentence: "The host sets up and runs the meeting. Participants join with a link or a meeting ID."</p></div>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Planning a one-hour Bible study on a free account. The meeting ends at 40 minutes. <strong>Fix:</strong> keep it under 40 minutes, start a second meeting, or have someone with a paid plan host.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Who controls a Zoom meeting?</summary><p>The host.</p></details>
+        <details><summary>2. Does it cost money to join a meeting?</summary><p>No. Joining is always free.</p></details>
+        <details><summary>3. How long can a meeting last on the free plan?</summary><p>40 minutes.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-0" data-level="0"><label for="done-0">Mark Level 0 complete</label><span class="done-msg">Nice work! 🎉</span></div>
+    </section>
+
+    <!-- LEVEL 1 -->
+    <section class="level" id="level-1" aria-labelledby="h-l1">
+      <div class="level-head"><span class="badge">L1</span><div><h2 id="h-l1">Part 1 · Host: get set up</h2><p class="sub">Create your Zoom account and install the app. About 10 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Have a Zoom account and the Zoom app on your computer, with your name and photo showing correctly.</p>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Go to <a href="https://zoom.us/signup" target="_blank" rel="noopener">zoom.us/signup</a>. Enter your birth date, then sign up with your email, or click <span class="ui">Google</span> to use your Gmail account.</li>
+        <li>Open the email Zoom sends you and click <span class="ui">Activate Account</span>. Choose the free <strong>Basic</strong> plan.</li>
+        <li>Go to <a href="https://zoom.us/download" target="_blank" rel="noopener">zoom.us/download</a> and install the Zoom app (called <strong>Zoom Workplace</strong>) for your computer. On a phone, get it from the App Store or Google Play.</li>
+        <li>Open the app and click <span class="ui">Sign in</span> with the same email or Google account.</li>
+        <li>Click your picture or initials (top right) → <span class="ui">Settings</span> → <span class="ui">Profile</span>. Set your full name the way you want people to see it, for example <code>Johnny Perry</code>, and add a clear photo.</li>
+        <li>In <span class="ui">Settings</span> → <span class="ui">Audio</span> and <span class="ui">Video</span>, test your speaker, microphone and camera.</li>
+      </ol>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>The Zoom app's Home screen shows the buttons <span class="ui">New meeting</span>, <span class="ui">Join</span>, <span class="ui">Schedule</span> and <span class="ui">Share screen</span>, and your photo is at the top right.</p></div>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Signing up with one email and signing in with another, so your meetings "disappear." <strong>Fix:</strong> always use the same email (or the same Google account).</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Where do you download the Zoom app?</summary><p>From zoom.us/download, or the App Store or Google Play on a phone.</p></details>
+        <details><summary>2. Where do you change the name people see?</summary><p>Settings → Profile in the Zoom app.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-1" data-level="1"><label for="done-1">Mark Level 1 complete</label><span class="done-msg">Account ready! 🔐</span></div>
+    </section>
+
+    <!-- LEVEL 2 -->
+    <section class="level" id="level-2" aria-labelledby="h-l2">
+      <div class="level-head"><span class="badge">L2</span><div><h2 id="h-l2">Part 1 · Host: schedule and invite</h2><p class="sub">Plan a meeting and send the invitation. About 10 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Schedule a meeting, such as a weekly Bible study, and send the invitation to the people you want there.</p>
+
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>In the Zoom app, click <span class="ui">Schedule</span>.</li>
+        <li>Type a clear <strong>Topic</strong>, for example <code>Perry Bible Study</code>.</li>
+        <li>Pick the <strong>date</strong>, <strong>start time</strong> and <strong>duration</strong>. Check the <strong>time zone</strong> (Eastern Time for Florida).</li>
+        <li>For a weekly study, tick <span class="ui">Recurring meeting</span>, then set it to repeat <strong>Weekly</strong> on the right day. The link stays the same every week.</li>
+        <li>Under <strong>Security</strong>, leave <span class="ui">Passcode</span> on and turn on <span class="ui">Waiting Room</span>. These keep strangers out.</li>
+        <li>Under <strong>Video</strong>, set Host and Participants to <span class="ui">On</span> if you want faces showing when people arrive.</li>
+        <li>Click <span class="ui">Save</span>.</li>
+        <li>Open the <span class="ui">Meetings</span> tab, pick your meeting and click <span class="ui">Copy invitation</span>. Paste it into an email or a text message and send it.</li>
+      </ol>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>The invitation already has everything people need: the link, the meeting ID, the passcode and the phone numbers to call in. Send the whole thing, not just the link.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>Your meeting shows in the <span class="ui">Meetings</span> tab under Upcoming, and the people you invited received the invitation.</p></div>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Posting the meeting link on public social media. Strangers can join and disrupt it. <strong>Fix:</strong> share it only with your group, and keep the passcode and Waiting Room on.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What setting keeps the same link every week?</summary><p>Recurring meeting.</p></details>
+        <details><summary>2. Which two settings keep strangers out?</summary><p>Passcode and Waiting Room.</p></details>
+        <details><summary>3. What button gives you the full invitation to send?</summary><p>Copy invitation, in the Meetings tab.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-2" data-level="2"><label for="done-2">Mark Level 2 complete</label><span class="done-msg">Meeting scheduled! 📅</span></div>
+    </section>
+
+    <!-- LEVEL 3 -->
+    <section class="level" id="level-3" aria-labelledby="h-l3">
+      <div class="level-head"><span class="badge">L3</span><div><h2 id="h-l3">Part 1 · Host: start and run the meeting</h2><p class="sub">Open the room, let people in and use the main controls. About 15 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Start your meeting, admit people from the Waiting Room and use the toolbar with confidence.</p>
+
+      <h3>Start the meeting</h3>
+      <ol class="steps">
+        <li>About 5 minutes early, open the Zoom app → <span class="ui">Meetings</span> → your meeting → <span class="ui">Start</span>.</li>
+        <li>If asked, click <span class="ui">Join with Computer Audio</span>.</li>
+        <li>When people arrive, a message says someone is in the Waiting Room. Click <span class="ui">Admit</span>, or open <span class="ui">Participants</span> and click <span class="ui">Admit all</span>.</li>
+      </ol>
+
+      <h3>The toolbar at the bottom</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ui">Mute / Unmute</span></td><td>Turns your microphone off or on.</td></tr>
+          <tr><td><span class="ui">Start / Stop Video</span></td><td>Turns your camera on or off.</td></tr>
+          <tr><td><span class="ui">Participants</span></td><td>Shows everyone. As host you can mute people, rename them, make someone co-host or remove someone.</td></tr>
+          <tr><td><span class="ui">Chat</span></td><td>Send typed messages to everyone or to one person.</td></tr>
+          <tr><td><span class="ui">Share</span></td><td>Shows your screen, a window, or a Bible passage or slides to everyone.</td></tr>
+          <tr><td><span class="ui">Record</span></td><td>Records the meeting. Zoom tells everyone it is being recorded.</td></tr>
+          <tr><td><span class="ui">End</span></td><td>Click <span class="ui">End meeting for all</span> to close the meeting.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Share your screen</h3>
+      <ol class="steps">
+        <li>Open what you want to show first, for example a Bible passage in your browser.</li>
+        <li>Click <span class="ui">Share</span>, pick that window and click <span class="ui">Share</span>.</li>
+        <li>Click <span class="ui">Stop share</span> (red, top of the screen) when you are done.</li>
+      </ol>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>Share one window, not your whole desktop. That way nobody sees your email or other private things by accident.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>You admitted a test guest, muted and unmuted yourself, shared one window and ended the meeting for all.</p></div>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Clicking <span class="ui">Leave meeting</span> instead of <span class="ui">End meeting for all</span>. Zoom asks you to pick a new host, and the meeting keeps going without you. <strong>Fix:</strong> choose <span class="ui">End meeting for all</span> when you are finished.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. How do you let people in from the Waiting Room?</summary><p>Click Admit, or Participants → Admit all.</p></details>
+        <details><summary>2. Why share one window instead of the whole screen?</summary><p>So nobody sees your private things by accident.</p></details>
+        <details><summary>3. Which button closes the meeting for everyone?</summary><p>End → End meeting for all.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-3" data-level="3"><label for="done-3">Mark Level 3 complete</label><span class="done-msg">You ran a meeting! 🎤</span></div>
+    </section>
+
+    <!-- LEVEL 4 -->
+    <section class="level" id="level-4" aria-labelledby="h-l4">
+      <div class="level-head"><span class="badge">L4</span><div><h2 id="h-l4">Part 1 · Host like a pro</h2><p class="sub">Co-hosts, keeping order and recordings. About 10 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Keep the meeting calm and safe, get help from a co-host and save a recording.</p>
+
+      <h3>Make a co-host</h3>
+      <ol class="steps">
+        <li>Open <span class="ui">Participants</span>, point at the person's name and click <span class="ui">More</span>.</li>
+        <li>Click <span class="ui">Make co-host</span>. A co-host can admit people and mute people while you teach.</li>
+      </ol>
+
+      <h3>Keep order</h3>
+      <ul>
+        <li><span class="ui">Participants</span> → <span class="ui">Mute all</span> when someone has background noise. Untick "Allow participants to unmute themselves" only if you need to.</li>
+        <li>Click <span class="ui">Security</span> on the toolbar to <span class="ui">Lock meeting</span> once everyone is in, or to stop others from sharing their screen.</li>
+        <li>To remove someone who is causing trouble: <span class="ui">Participants</span> → <span class="ui">More</span> → <span class="ui">Remove</span>.</li>
+      </ul>
+
+      <h3>Record the meeting</h3>
+      <ol class="steps">
+        <li>Tell the group you are going to record.</li>
+        <li>Click <span class="ui">Record</span> (on some screens it is under <span class="ui">More</span>). On the free plan, choose <span class="ui">Record on this computer</span>.</li>
+        <li>When the meeting ends, Zoom turns the recording into a video file. Find it in your <code>Documents/Zoom</code> folder.</li>
+      </ol>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>You made a test guest co-host, used Mute all and played back a short recording from your Documents/Zoom folder.</p></div>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Closing the laptop right after the meeting, before Zoom finishes saving the recording. <strong>Fix:</strong> wait until the "converting" window finishes.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What can a co-host do?</summary><p>Help run the meeting: admit people, mute people and manage the room.</p></details>
+        <details><summary>2. Where do free-plan recordings go?</summary><p>To your own computer, in the Documents/Zoom folder.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-4" data-level="4"><label for="done-4">Mark Level 4 complete</label><span class="done-msg">Hosting pro! 🛡️</span></div>
+    </section>
+
+    <!-- LEVEL 5 -->
+    <section class="level" id="level-5" aria-labelledby="h-l5">
+      <div class="level-head"><span class="badge">L5</span><div><h2 id="h-l5">Part 2 · Join from a computer</h2><p class="sub">Get into someone else's meeting. About 5 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Join a meeting from a computer with your camera and microphone working.</p>
+
+      <h3>Way 1: click the link</h3>
+      <ol class="steps">
+        <li>Open the invitation and click the meeting link (it starts with <code>https://zoom.us/j/</code> or <code>us02web.zoom.us/j/</code>).</li>
+        <li>Your browser asks to open Zoom. Click <span class="ui">Open Zoom</span>. No app? Click <span class="ui">Join from your browser</span>.</li>
+        <li>Type your name if asked, then click <span class="ui">Join</span>.</li>
+        <li>Check your camera in the preview and click <span class="ui">Join with Video</span>.</li>
+        <li>Click <span class="ui">Join with Computer Audio</span>.</li>
+        <li>If you see "Please wait, the host will let you in soon," you are in the Waiting Room. Just wait.</li>
+      </ol>
+
+      <h3>Way 2: type the meeting ID</h3>
+      <ol class="steps">
+        <li>Open the Zoom app and click <span class="ui">Join</span>.</li>
+        <li>Type the <strong>meeting ID</strong> from the invitation and your name, then click <span class="ui">Join</span>.</li>
+        <li>Type the <strong>passcode</strong> when asked.</li>
+      </ol>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>Want to practice first? Go to <a href="https://zoom.us/test" target="_blank" rel="noopener">zoom.us/test</a> to join a test meeting and check your camera, speaker and microphone.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>You see the other people, they can see and hear you, and your name shows under your video.</p></div>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Skipping "Join with Computer Audio," so nobody can hear you. <strong>Fix:</strong> click the small arrow next to <span class="ui">Mute</span> → <span class="ui">Join Audio</span>.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What are two ways to join from a computer?</summary><p>Click the meeting link, or type the meeting ID in the Zoom app.</p></details>
+        <details><summary>2. What does the Waiting Room message mean?</summary><p>You are in. The host just has to let you into the meeting.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-5" data-level="5"><label for="done-5">Mark Level 5 complete</label><span class="done-msg">You're in! 💻</span></div>
+    </section>
+
+    <!-- LEVEL 6 -->
+    <section class="level" id="level-6" aria-labelledby="h-l6">
+      <div class="level-head"><span class="badge">L6</span><div><h2 id="h-l6">Part 2 · Join from a phone</h2><p class="sub">Smartphone app, or a plain phone call. About 5 minutes.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Join a meeting from a smartphone, and know how to dial in by phone when there is no internet.</p>
+
+      <h3>With the Zoom app on a smartphone</h3>
+      <ol class="steps">
+        <li>Install <strong>Zoom Workplace</strong> from the App Store or Google Play.</li>
+        <li>Tap the meeting link in the text or email, or open the app, tap <span class="ui">Join</span> and type the meeting ID.</li>
+        <li>Type your name and the passcode if asked.</li>
+        <li>Allow Zoom to use your microphone and camera when the phone asks.</li>
+        <li>Tap <span class="ui">Wi-Fi or Cellular Data</span> (or <span class="ui">Call using Internet Audio</span>) so people can hear you.</li>
+      </ol>
+
+      <h3>With a plain phone call (no internet needed)</h3>
+      <ol class="steps">
+        <li>Find the "Dial by your location" numbers in the invitation, for example a +1 number in the US.</li>
+        <li>Call that number. When asked, type the <strong>meeting ID</strong> and press <kbd>#</kbd>.</li>
+        <li>When asked for a participant ID, just press <kbd>#</kbd>. Type the <strong>passcode</strong> and press <kbd>#</kbd>.</li>
+        <li>Press <kbd>*6</kbd> to mute or unmute yourself.</li>
+      </ol>
+
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Tip</span>A one-tap number in the invitation (it has commas and the meeting ID in it) dials the whole thing for you on a smartphone. Just tap it.</p></div>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>You joined once with the app and once by phone call, and you muted and unmuted yourself both times.</p></div>
+
+      <div class="callout warn mistake"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><p><span class="t">Common mistake</span>Joining on the computer and the phone at the same time in the same room. It causes loud echo and squealing. <strong>Fix:</strong> use one device, or mute and turn the speaker down on the other.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. What do you press after typing the meeting ID on a phone call?</summary><p>The pound key, <kbd>#</kbd>.</p></details>
+        <details><summary>2. How do you mute on a plain phone call?</summary><p>Press <kbd>*6</kbd>.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-6" data-level="6"><label for="done-6">Mark Level 6 complete</label><span class="done-msg">Joined by phone! 📱</span></div>
+    </section>
+
+    <!-- LEVEL 7 -->
+    <section class="level" id="level-7" aria-labelledby="h-l7">
+      <div class="level-head"><span class="badge">L7</span><div><h2 id="h-l7">Hero level</h2><p class="sub">Good habits that make every meeting go well.</p></div></div>
+      <p class="goal"><strong>Goal:</strong> Look, sound and lead like someone who has done this many times.</p>
+
+      <h3>Look and sound good</h3>
+      <ul>
+        <li>Put the camera at eye level. Stack a few books under a laptop.</li>
+        <li>Face a window or a lamp, so light is on your face, not behind you.</li>
+        <li>Use earbuds or a headset to stop echo, and stay muted when you are not talking.</li>
+        <li>Use <span class="ui">Raise hand</span> (under <span class="ui">React</span>) to ask to speak in a big group.</li>
+      </ul>
+
+      <h3>A host's checklist for a weekly Bible study</h3>
+      <ol class="steps">
+        <li>The day before: send a reminder with the same invitation.</li>
+        <li>10 minutes early: start the meeting, open the passage you will share and admit early arrivals.</li>
+        <li>At the start: welcome everyone, say how to mute, raise a hand and use chat.</li>
+        <li>During: share one window, watch the chat, and let your co-host admit late arrivals.</li>
+        <li>At the end: pray, give next week's time, then click <span class="ui">End meeting for all</span>.</li>
+      </ol>
+
+      <div class="callout check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><p><span class="t">What you should see</span>You hosted a full practice meeting from start to finish using the checklist, and a friend joined by link and by phone.</p></div>
+
+      <div class="quiz"><h3>Quick quiz</h3>
+        <details><summary>1. Where should the light be?</summary><p>In front of you, on your face, not behind you.</p></details>
+        <details><summary>2. What is the best fix for echo?</summary><p>Earbuds or a headset, and staying muted when you are not talking.</p></details>
+      </div>
+      <div class="complete"><input type="checkbox" id="done-7" data-level="7"><label for="done-7">Mark Level 7 complete</label><span class="done-msg">You're a Zoom hero! 🦸</span></div>
+    </section>
+
+    <!-- TROUBLESHOOTING -->
+    <section class="level" id="troubleshooting" aria-labelledby="h-tr">
+      <div class="level-head"><span class="badge">?</span><div><h2 id="h-tr">Troubleshooting</h2><p class="sub">The problems almost everyone hits, and how to fix them.</p></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Nobody can hear me</strong></td><td>Muted, or audio not joined</td><td>Click <span class="ui">Unmute</span>. If you see <span class="ui">Join Audio</span>, click it, then pick the right microphone with the arrow next to Mute.</td></tr>
+          <tr><td><strong>I can't hear anyone</strong></td><td>Wrong speaker chosen, or volume down</td><td>Arrow next to Mute → pick the right speaker. Turn up the volume on your device.</td></tr>
+          <tr><td><strong>My camera is black</strong></td><td>Video off, another app using the camera, or no permission</td><td>Click <span class="ui">Start Video</span>. Close other video apps. On a Mac: System Settings → Privacy &amp; Security → Camera → turn Zoom on.</td></tr>
+          <tr><td><strong>Stuck on "waiting for the host"</strong></td><td>The host has not started the meeting</td><td>Wait, or text the host. Check that the date and time are right.</td></tr>
+          <tr><td><strong>Meeting ended at 40 minutes</strong></td><td>The host is on the free plan</td><td>Start a new meeting and resend the link, or host from a paid account.</td></tr>
+          <tr><td><strong>Loud echo or squeal</strong></td><td>Two devices in the same room</td><td>Mute and turn down the speaker on one device, or use earbuds.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><p><span class="t">Still stuck?</span>Search the <a href="https://support.zoom.com" target="_blank" rel="noopener">Zoom Support center</a>, or test your setup at <a href="https://zoom.us/test" target="_blank" rel="noopener">zoom.us/test</a>.</p></div>
+    </section>
+
+    <!-- CHEAT SHEET -->
+    <section class="level" id="cheat-sheet" aria-labelledby="h-cs">
+      <div class="level-head"><span class="badge">★</span><div><h2 id="h-cs">Cheat sheet</h2><p class="sub">Everything on one screen. Print this section for your desk.</p></div></div>
+      <div class="cheat">
+        <div><h4>Host a meeting</h4><ul><li>Zoom app → <strong>Schedule</strong></li><li>Topic, date, time, Eastern Time</li><li>Recurring for weekly</li><li>Passcode + Waiting Room on</li><li>Meetings → <strong>Copy invitation</strong> → send</li></ul></div>
+        <div><h4>Run the meeting</h4><ul><li>Start 5–10 minutes early</li><li><strong>Admit</strong> from the Waiting Room</li><li>Share one window</li><li>Make a co-host</li><li><strong>End meeting for all</strong></li></ul></div>
+        <div><h4>Join on a computer</h4><ul><li>Click the link → <strong>Open Zoom</strong></li><li>Or app → <strong>Join</strong> → meeting ID</li><li>Type passcode</li><li><strong>Join with Computer Audio</strong></li></ul></div>
+        <div><h4>Join by phone call</h4><ul><li>Call a number from the invitation</li><li>Meeting ID then <kbd>#</kbd></li><li>Participant ID: just <kbd>#</kbd></li><li>Passcode then <kbd>#</kbd></li><li><kbd>*6</kbd> mute / unmute</li></ul></div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section class="level" id="glossary" aria-labelledby="h-gl">
+      <div class="level-head"><span class="badge">A–Z</span><div><h2 id="h-gl">Glossary</h2><p class="sub">Every term in this guide, in plain English.</p></div></div>
+      <dl class="gloss">
+        <dt>Co-host</dt><dd>A helper the host chooses who can admit, mute and manage people.</dd>
+        <dt>Computer Audio</dt><dd>Using your computer's microphone and speakers for the meeting.</dd>
+        <dt>Dial-in</dt><dd>Joining by a regular phone call instead of the internet.</dd>
+        <dt>Host</dt><dd>The person who creates, starts and controls a meeting.</dd>
+        <dt>Invitation</dt><dd>The message with the link, meeting ID, passcode and phone numbers.</dd>
+        <dt>Meeting ID</dt><dd>The long number that identifies one meeting.</dd>
+        <dt>Meeting link</dt><dd>A web address that opens the meeting when you click it.</dd>
+        <dt>Mute</dt><dd>Turn your microphone off so others cannot hear you.</dd>
+        <dt>Participant</dt><dd>Anyone who joins a meeting.</dd>
+        <dt>Passcode</dt><dd>A short code people need to get into the meeting.</dd>
+        <dt>Recurring meeting</dt><dd>A meeting that repeats, such as every Tuesday, with the same link.</dd>
+        <dt>Screen share</dt><dd>Showing your screen or one window to everyone in the meeting.</dd>
+        <dt>Waiting Room</dt><dd>A holding area where people wait until the host lets them in.</dd>
+        <dt>Zoom Workplace</dt><dd>The current name of the Zoom app you install.</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>Zoom: Zero to Hero · A beginner's guide to hosting and joining. Zoom's screens change from time to time, so when in doubt, check the <a href="https://support.zoom.com" target="_blank" rel="noopener">Zoom Support center</a>.</p>
+</footer>
+
+<button class="icon-btn to-top" id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+  var root = document.documentElement;
+
+  /* Theme */
+  var themeBtn = document.getElementById("themeBtn");
+  var themeLabel = document.getElementById("themeLabel");
+  var themeIcon = document.getElementById("themeIcon");
+  var MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  function applyTheme(t){
+    root.setAttribute("data-theme", t);
+    var dark = t === "dark";
+    themeLabel.textContent = dark ? "Light" : "Dark";
+    themeIcon.innerHTML = dark ? SUN : MOON;
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  var saved = store.get("ghp-theme");
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+  themeBtn.addEventListener("click", function(){
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next); store.set("ghp-theme", next);
+  });
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById("menuBtn");
+  var toc = document.getElementById("toc");
+  var scrim = document.getElementById("scrim");
+  function setMenu(open){
+    toc.classList.toggle("open", open);
+    scrim.classList.toggle("show", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close table of contents" : "Open table of contents");
+  }
+  menuBtn.addEventListener("click", function(){ setMenu(!toc.classList.contains("open")); });
+  scrim.addEventListener("click", function(){ setMenu(false); });
+  toc.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && toc.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+
+  /* Reading progress + back to top */
+  var bar = document.getElementById("progress");
+  var toTop = document.getElementById("toTop");
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    bar.style.width = pct + "%";
+    bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+    toTop.classList.toggle("show", window.scrollY > 800);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+  toTop.addEventListener("click", function(){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    document.querySelector(".brand").focus();
+  });
+
+  /* Scrollspy */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#tocList a"));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  function spy(){
+    var y = window.scrollY + 140, current = 0;
+    sections.forEach(function(s, i){ if (s && s.offsetTop <= y) current = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
+    links.forEach(function(a, i){
+      a.classList.toggle("active", i === current);
+      if (i === current) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+
+  /* Level completion */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".complete input"));
+  var KEY = "ghp-complete";
+  var done = {};
+  try { done = JSON.parse(store.get(KEY) || "{}") || {}; } catch(e){ done = {}; }
+  function refresh(){
+    var count = 0;
+    boxes.forEach(function(b){
+      var lvl = b.getAttribute("data-level");
+      b.checked = !!done[lvl];
+      if (b.checked) count++;
+      var link = document.querySelector('#tocList a[href="#level-' + lvl + '"]');
+      if (link) {
+        link.classList.toggle("done", b.checked);
+        link.querySelector(".dot").textContent = b.checked ? "✓" : lvl;
+      }
+    });
+    document.getElementById("overallText").textContent = count + " of " + boxes.length + " levels complete";
+    document.getElementById("overallMeter").style.width = (count / boxes.length * 100) + "%";
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change", function(){
+      done[b.getAttribute("data-level")] = b.checked;
+      store.set(KEY, JSON.stringify(done));
+      refresh();
+    });
+  });
+  refresh();
+
+  /* Syntax coloring (works on already-escaped text) */
+  function highlight(code){
+    var lang = code.getAttribute("data-lang");
+    var src = code.innerHTML, out = src;
+    if (lang === "html") {
+      out = src.replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;[!?\/]?[\w:-]+)|("[^"\n]*")|(\s)([\w:-]+)(?==)/g, function(m, com, tag, str, sp, attr){
+        if (com) return '<span class="tok-com">' + com + '</span>';
+        if (tag) return '<span class="tok-tag">' + tag + '</span>';
+        if (str) return '<span class="tok-str">' + str + '</span>';
+        if (attr) return sp + '<span class="tok-attr">' + attr + '</span>';
+        return m;
+      }).replace(/(\??\/?&gt;)/g, '<span class="tok-tag">$1</span>');
+    } else if (lang === "css") {
+      out = src.replace(/(\/\*[\s\S]*?\*\/)|([\w-]+)(?=\s*:)|(#[0-9a-fA-F]{3,6})/g, function(m, com, prop, hex){
+        if (com) return '<span class="tok-com">' + com + '</span>';
+        if (prop) return '<span class="tok-attr">' + prop + '</span>';
+        if (hex) return '<span class="tok-str">' + hex + '</span>';
+        return m;
+      });
+    } else if (lang === "shell") {
+      out = src.split("\n").map(function(line){
+        if (/^\s*#/.test(line)) return '<span class="tok-com">' + line + '</span>';
+        return line.replace(/^(\s*)(git|cd|dig)\b/, '$1<span class="tok-cmd">$2</span>')
+                   .replace(/("[^"]*")/g, '<span class="tok-str">$1</span>');
+      }).join("\n");
+    } else if (lang === "yaml") {
+      out = src.replace(/^([\w-]+)(:)/gm, '<span class="tok-attr">$1</span>$2');
+    }
+    code.innerHTML = out;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("pre code[data-lang]"), highlight);
+
+  /* Copy buttons */
+  Array.prototype.forEach.call(document.querySelectorAll(".copy"), function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.closest(".code").querySelector("code").textContent;
+      function ok(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy"; }, 1600); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch(e){ btn.textContent = "Press Ctrl+C"; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback);
+      else fallback();
+    });
+  });
+})();
+</script>
+</body>
+</html>
